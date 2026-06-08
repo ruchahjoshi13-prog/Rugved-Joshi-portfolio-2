@@ -1,0 +1,25 @@
+{
+  "entities": {
+    "PortfolioAsset": {
+      "title": "PortfolioAsset",
+      "description": "Represents a customizable portfolio asset like video or image slot",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "src": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["id", "type", "src"]
+    }
+  },
+  "firestore": {
+    "/portfolioAssets/{assetId}": {
+      "schema": "PortfolioAsset",
+      "description": "Collection of configured video and image assets for the portfolio"
+    }
+  }
+}

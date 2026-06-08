@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email == 'ruchahjoshi13@gmail.com' &&
+             request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidPortfolioAsset(data) {
+      return data.id is string &&
+             data.id.size() <= 128 &&
+             data.type is string &&
+             data.type.size() <= 10 &&
+             data.src is string &&
+             data.src.size() <= 1048576; // Max 1MB database payload for base64/URL
+    }
+
+    match /portfolioAssets/{assetId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(assetId) && isValidPortfolioAsset(incoming());
+      allow delete: if isAdmin() && isValidId(assetId);
+    }
+  }
+}

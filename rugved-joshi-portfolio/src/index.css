@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom styles for high-fidelity interactive elements */
+body {
+  font-family: var(--font-sans);
+  background-color: #0b0f19;
+  color: #f1f5f9;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Smooth scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Scroll padding to avoid header clash */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==========================================
+   HIGH-CONTRAST LIGHT MODE THEME OVERRIDES
+   ========================================== */
+html.light {
+  color-scheme: light;
+}
+
+html.light body {
+  background-color: #f8fafc !important; /* Slate 50 */
+  color: #0f172a !important; /* Slate 900 */
+}
+
+/* Background class mappings */
+html.light .bg-\[\#070a13\],
+html.light bg-\[\#070a13\] {
+  background-color: #f8fafc !important;
+}
+
+html.light .bg-\[\#090d16\] {
+  background-color: #f1f5f9 !important; /* Slate 100 */
+}
+
+html.light .bg-\[\#090d1a\],
+html.light .bg-\[\#0b0f19\],
+html.light .bg-\[\#0c1122\]\/90,
+html.light .bg-\[\#090d19\]\/80,
+html.light .bg-\[\#0c1122\],
+html.light .bg-\[\#090d19\] {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-slate-900,
+html.light .bg-slate-950\/30,
+html.light .bg-slate-950\/20,
+html.light .bg-[#0a0e1a],
+html.light .bg-\[\#10162e\],
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/40,
+html.light .bg-slate-950,
+html.light .bg-slate-950\/25,
+html.light .bg-\[\#070b14\],
+html.light .bg-\[\#050811\],
+html.light .bg-\[\#050811\]\/95 {
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+/* Header customization */
+html.light header.fixed {
+  background-color: rgba(248, 250, 252, 0.8) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+html.light header.fixed .text-white {
+  color: #0f172a !important;
+}
+
+/* Dynamic text coloring to match white backgrounds */
+html.light .text-white,
+html.light .text-slate-100 {
+  color: #0f172a !important; /* Slate 900 */
+}
+
+html.light .text-slate-200 {
+  color: #1e293b !important; /* Slate 800 */
+}
+
+html.light .text-slate-300 {
+  color: #334155 !important; /* Slate 700 */
+}
+
+html.light .text-slate-400 {
+  color: #475569 !important; /* Slate 600 */
+}
+
+html.light .text-slate-500 {
+  color: #64748b !important; /* Slate 500 */
+}
+
+/* Prevent text color resetting on gradient texts */
+html.light .bg-gradient-to-r.bg-clip-text {
+  background-color: transparent !important;
+}
+
+/* Clean, crisp border remapping */
+html.light .border-slate-800,
+html.light .border-slate-900,
+html.light .border-slate-800\/60,
+html.light .border-slate-800\/80,
+html.light .border-slate-700\/50,
+html.light .border-slate-700\/30,
+html.light .border-indigo-500\/30,
+html.light .border-indigo-500\/20,
+html.light .border-indigo-500\/10,
+html.light .border-slate-800\/50,
+html.light .border-slate-950,
+html.light .border-slate-900\/50,
+html.light .border-transparent:hover,
+html.light .hover\:border-slate-800\/80:hover {
+  border-color: #e2e8f0 !important;
+}
+
+html.light .border-dashed {
+  border-color: #cbd5e1 !important;
+}
+
+/* Interactive form inputs & controls */
+html.light input,
+html.light textarea,
+html.light select,
+html.light .focus\:border-indigo-500:focus {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Navigation pill backdrop highlighting */
+html.light .bg-slate-800\/50,
+html.light .bg-slate-800\/40,
+html.light .bg-slate-800 {
+  background-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Chatbot widget adaptations for crisp light look */
+html.light div.fixed.bottom-6.right-6.z-50 div.bg-\[\#090d1a\].border-indigo-500\/30 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light div.fixed.bottom-6.right-6.z-50 div.bg-\[\#090d1a\] div.px-4.py-3 {
+  background-color: #f1f5f9 !important;
+  background-image: none !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+html.light div.fixed.bottom-6.right-6.z-50 div.bg-\[\#090d1a\] div.px-4.py-3 h3 {
+  color: #0f172a !important;
+}
+
+html.light div.fixed.bottom-6.right-6.z-50 div.bg-\[\#090d1a\] div.px-4.py-3 p {
+  color: #475569 !important;
+}
+
+html.light div.fixed.bottom-6.right-6.z-50 div.bg-\[\#090d1a\] div.px-4.py-3 button {
+  color: #475569 !important;
+}
+
+html.light div.fixed.bottom-6.right-6.z-50 div.bg-\[\#090d1a\] div.px-4.py-3 button:hover {
+  color: #0f172a !important;
+  background-color: #e2e8f0 !important;
+}
+
+/* Chat timeline backgrounds inside Chatbot */
+html.light div.fixed.bottom-6.right-6.z-50 div.bg-slate-950\/25,
+html.light div.fixed.bottom-6.right-6.z-50 form.p-3 {
+  background-color: #ffffff !important;
+}
+
+/* User vs Bot message balloons */
+html.light div.bg-\[\#10162e\].border-slate-800\/80 {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.light div.bg-\[\#10162e\].border-slate-800\/80 p,
+html.light div.bg-\[\#10162e\].border-slate-800\/80 span {
+  color: #1e293b !important;
+}
+
+html.light div.bg-indigo-600 {
+  background-color: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+}
+
+html.light div.bg-indigo-600 p {
+  color: #ffffff !important;
+}
+
+html.light div.bg-\[\#070b14\].border-t.border-slate-900 {
+  background-color: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+html.light div.bg-\[\#070b14\].border-t.border-slate-900 button.bg-slate-900 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light div.bg-\[\#070b14\].border-t.border-slate-900 button.bg-slate-900:hover {
+  background-color: #f1f5f9 !important;
+}
+
+/* Decorative backdrop blur lights - reduce brightness in light mode to preserve text contrast */
+html.light .bg-indigo-600\/10,
+html.light .bg-indigo-500\/5,
+html.light .bg-emerald-500\/5 {
+  opacity: 0.15;
+}
+
+/* Scrollbar adaptation */
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
